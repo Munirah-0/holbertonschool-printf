@@ -12,7 +12,6 @@ int _printf(const char *format, ...)
 {
 	char c;
 	char *d;
-	int j = 0;
 	int i = 0;
 	int count = 0;
 
@@ -38,12 +37,7 @@ int _printf(const char *format, ...)
 		else if (format[i] == '%' && format[i + 1] == 's')
 		{
 			d = va_arg(args, char *);
-			for (j = 0; d[j] != '\0'; j++)
-			{
-				write(1, &d[j], 1);
-				count++;
-			}
-			i++;
+			count += print_string(d);
 		}
 		else if (format[i] == '%' && format[i + 1] == '%')
 		{
@@ -55,3 +49,17 @@ int _printf(const char *format, ...)
 	va_end(args);
 	return (count);
 }
+int print_string(char *str)
+{
+	int j = 0;
+	int count = 0;
+
+	for (j = 0; str[j] != '\0'; j++)
+	{
+		write(1, &str[j], 1);
+		count++;
+	}
+	return (count);
+}
+
+
