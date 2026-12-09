@@ -1,0 +1,57 @@
+#include "main.h"
+#include <stdarg.h>
+#include <unistd.h>
+
+/**
+ * _printf - Produces output according to a format.
+ * @format: The character string containing the format.
+ *
+ * Return: The number of characters printed.
+ */
+int _printf(const char *format, ...)
+{
+	char c;
+	char *d;
+	int j = 0;
+	int i = 0;
+	int count = 0;
+
+	va_list args;
+
+	va_start(args, format);
+
+
+	for (i = 0; format[i] != '\0'; i++)
+	{
+		if (format[i] != '%')
+		{
+			write(1, &format[i], 1);
+			count++;
+		}
+		else if (format[i] == '%' && format[i + 1] == 'c')
+		{
+			c = va_arg(args, int);
+			write(1, &c, 1);
+			i++;
+			count++;
+		}
+		else if (format[i] == '%' && format[i + 1] == 's')
+		{
+			d = va_arg(args, char *);
+			for (j = 0; d[j] != '\0'; j++)
+			{
+				write(1, &d[j], 1);
+				count++;
+			}
+			i++;
+		}
+		else if (format[i] == '%' && format[i + 1] == '%')
+		{
+			write(1, &format[i], 1);
+			count++;
+			i++;
+		}
+	}
+	va_end(args);
+	return (count);
+}
