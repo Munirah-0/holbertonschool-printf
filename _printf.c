@@ -49,6 +49,12 @@ int _printf(const char *format, ...)
 	va_end(args);
 	return (count);
 }
+/**
+ * print_string - Prints a string.
+ * @str: The string to be printed.
+ *
+ * Return: The number of characters printed.
+ */
 int print_string(char *str)
 {
 	int j = 0;
