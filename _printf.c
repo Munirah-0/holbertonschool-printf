@@ -38,7 +38,7 @@ int _printf(const char *format, ...)
 		{
 			d = va_arg(args, char *);
 			count += print_string(d);
-			i++:
+			i++;
 		}
 		else if (format[i] == '%' && format[i + 1] == '%')
 		{
