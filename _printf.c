@@ -10,8 +10,6 @@
  */
 int _printf(const char *format, ...)
 {
-	char c;
-	char *d;
 	int i = 0;
 	int count = 0;
 
@@ -22,30 +20,7 @@ int _printf(const char *format, ...)
 
 	for (i = 0; format[i] != '\0'; i++)
 	{
-		if (format[i] != '%')
-		{
-			write(1, &format[i], 1);
-			count++;
-		}
-		else if (format[i] == '%' && format[i + 1] == 'c')
-		{
-			c = va_arg(args, int);
-			write(1, &c, 1);
-			i++;
-			count++;
-		}
-		else if (format[i] == '%' && format[i + 1] == 's')
-		{
-			d = va_arg(args, char *);
-			count += print_string(d);
-			i++;
-		}
-		else if (format[i] == '%' && format[i + 1] == '%')
-		{
-			write(1, &format[i], 1);
-			count++;
-			i++;
-		}
+		count += handle_format(format, &i, args);
 	}
 	va_end(args);
 	return (count);
@@ -77,4 +52,60 @@ int print_string(char *str)
 	return (count);
 }
 
+/**
+ * print_unknown - Prints an unknown format specifier.
+ * @c: The character following the percent sign.
+ *
+ * Return: Number of characters printed.
+ */
+int print_unknown(char c)
+{
+	write(1, "%", 1);
+	write(1, &c, 1);
+	return (2);
+}
+/**
+ * handle_format - Handles format specifiers.
+ * @format: The format string.
+ * @i: Pointer to the current index.
+ * @args: The variadic arguments.
+ *
+ * Return: Number of characters printed.
+ */
+int handle_format(const char *format, int *i, va_list args)
+{
+	char c;
+	char *d;
+
+	if (format[*i] != '%')
+	{
+		write(1, &format[*i], 1);
+		return (1);
+	}
+	else if (format[*i + 1] == 'c')
+	{
+		c = va_arg(args, int);
+		write(1, &c, 1);
+		(*i)++;
+		return (1);
+	}
+	else if (format[*i + 1] == 's')
+	{
+		d = va_arg(args, char *);
+		(*i)++;
+		return (print_string(d));
+	}
+	else if (format[*i + 1] == '%')
+	{
+		write(1, "%", 1);
+		(*i)++;
+		return (1);
+	}
+	else if (format[*i + 1] != '\0')
+	{
+		(*i)++;
+		return (print_unknown(format[*i]));
+	}
+	return (0);
+}
 
