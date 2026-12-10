@@ -61,10 +61,18 @@ int print_string(char *str)
 	int j = 0;
 	int count = 0;
 
-	for (j = 0; str[j] != '\0'; j++)
+	if (str == NULL)
 	{
-		write(1, &str[j], 1);
-		count++;
+		write(1, "(null)", 6);
+		count = 6;
+	}
+	else
+	{
+		for (j = 0; str[j] != '\0'; j++)
+		{
+			write(1, &str[j], 1);
+			count++;
+		}
 	}
 	return (count);
 }
