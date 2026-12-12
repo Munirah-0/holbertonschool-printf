@@ -12,15 +12,23 @@ int _printf(const char *format, ...)
 {
 	int i = 0;
 	int count = 0;
+	int printed = 0;
 
 	va_list args;
 
+	if (format == NULL)
+		return (-1);
 	va_start(args, format);
-
 
 	for (i = 0; format[i] != '\0'; i++)
 	{
-		count += handle_format(format, &i, args);
+		printed = handle_format(format, &i, args);
+		if (printed == -1)
+		{
+			va_end(args);
+			return (-1);
+		}
+		count += printed;
 	}
 	va_end(args);
 	return (count);
@@ -101,11 +109,15 @@ int handle_format(const char *format, int *i, va_list args)
 		(*i)++;
 		return (1);
 	}
+	else if (format[*i + 1] == 'd' || format[*i + 1] == 'i')
+	{
+		(*i)++;
+		return (print_number(va_arg(args, int)));
+	}
 	else if (format[*i + 1] != '\0')
 	{
 		(*i)++;
 		return (print_unknown(format[*i]));
 	}
-	return (0);
+	return (-1);
 }
-

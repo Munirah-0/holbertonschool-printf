@@ -9,6 +9,16 @@ The `_printf` function produces output according to a format string and returns 
 - `%c`: Prints a single character.
 - `%s`: Prints a string.
 - `%%`: Prints the percent sign (`%`).
+- `%d`: Prints a signed decimal integer.
+- `%i`: Prints a signed decimal integer.
+
+## Return Value
+- The number of characters printed.
+- `-1` if `format` is `NULL` or ends with a lone `%`.
+
+## Authors
+- Munirah Alhoudaili
+- Mohammed Albabtain
 
 ## Compilation
 The project is compiled using:
